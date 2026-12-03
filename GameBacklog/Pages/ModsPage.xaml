@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GameBacklog.Pages.ModsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:GameBacklog.Controls"
+    x:Name="page"
+    Title="Mods">
+    <!-- x:Name="page" lets elements inside this page refer back to the page itself (used for the bindings below). -->
+
+    <!-- Rows: 0 header, 1 add-mod inputs, 2 error message, 3 summary line, 4 the list (fills the leftover space). -->
+    <Grid Padding="20" RowSpacing="10" RowDefinitions="Auto,Auto,Auto,Auto,*">
+
+        <!-- Our reusable ContentView (Controls/SectionHeader). Shows the icon, game name and description. -->
+        <controls:SectionHeader
+            Icon="🔧"
+            GameName="{Binding Game.Name, Source={x:Reference page}}"
+            Description="Track your mods, their sizes, and what's installed." />
+
+        <!-- Add-mod row: name box, size box, unit dropdown, Add button. -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,90,80,Auto" ColumnSpacing="8">
+            <Entry x:Name="NameEntry" Placeholder="Mod name" MaxLength="60" />
+
+            <!-- Numeric keyboard on phones. Decimals are allowed, so 1.5 GB works. -->
+            <Entry Grid.Column="1" x:Name="SizeEntry" Placeholder="Size"
+                   Keyboard="Numeric" MaxLength="10" />
+
+            <!-- The dropdown. Its choices (KB / MB / GB) are filled in by ModsPage.xaml.cs. -->
+            <Picker Grid.Column="2" x:Name="UnitPicker" />
+
+            <Button Grid.Column="3" Text="Add" Clicked="OnAddClicked" />
+        </Grid>
+
+        <!-- Red error message. Hidden until the code-behind shows it. -->
+        <Label Grid.Row="2" x:Name="ErrorLabel" TextColor="Red" FontSize="12" IsVisible="False" />
+
+        <!-- Summary line, e.g. "1 of 2 installed (1.5 GB)". Filled in by UpdateSummary(). -->
+        <Label Grid.Row="3" x:Name="SummaryLabel" FontAttributes="Bold" />
+
+        <!-- The list of mods. ItemsSource is bound to this game's Mods collection,
+             so rows appear and disappear by themselves when mods are added or deleted. -->
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Game.Mods, Source={x:Reference page}}"
+                        SelectionMode="None">
+
+            <!-- Shown instead of the list when there are no mods. -->
+            <CollectionView.EmptyView>
+                <Label Text="No mods yet." TextColor="Gray" />
+            </CollectionView.EmptyView>
+
+            <!-- How one row looks. Inside here, {Binding ...} refers to a single Mod. -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="0,8">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontSize="16" />
+                            <Label Text="{Binding SizeText}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+
+                        <!-- Install button: its text comes from Mod.InstalledText and updates when toggled. -->
+                        <Button Grid.Column="1" Text="{Binding InstalledText}" Clicked="OnInstallClicked" />
+                        <Button Grid.Column="2" Text="Delete" Clicked="OnDeleteClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

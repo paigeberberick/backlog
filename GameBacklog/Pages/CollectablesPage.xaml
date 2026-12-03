@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GameBacklog.Pages.CollectablesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:GameBacklog.Controls"
+    x:Name="page"
+    Title="Collectables">
+
+    <Grid Padding="20" RowSpacing="10" RowDefinitions="Auto,Auto,Auto,*">
+        <controls:SectionHeader
+            Icon="⭐"
+            GameName="{Binding Game.Name, Source={x:Reference page}}"
+            Description="Add a collectable type and how many exist, then count what you find." />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,90,Auto" ColumnSpacing="8">
+            <Entry x:Name="NameEntry" Placeholder="e.g. Trophies" MaxLength="40" />
+            <Entry Grid.Column="1" x:Name="TotalEntry" Placeholder="Total"
+                   Keyboard="Numeric" MaxLength="5" />
+            <Button Grid.Column="2" Text="Add" Clicked="OnAddClicked" />
+        </Grid>
+
+        <Label Grid.Row="2" x:Name="ErrorLabel" TextColor="Red" FontSize="12" IsVisible="False" />
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Game.Collectables, Source={x:Reference page}}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="No collectables yet." TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="8" Padding="0,8">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontSize="16" />
+                            <Label Text="{Binding LeftText}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding ProgressText}"
+                               FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Button Grid.Column="2" Text="-" WidthRequest="44" Clicked="OnMinusClicked" />
+                        <Button Grid.Column="3" Text="+" WidthRequest="44" Clicked="OnPlusClicked" />
+                        <Button Grid.Column="4" Text="Delete" Clicked="OnDeleteClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

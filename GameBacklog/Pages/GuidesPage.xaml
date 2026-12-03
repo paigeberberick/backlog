@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GameBacklog.Pages.GuidesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:GameBacklog.Controls"
+    x:Name="page"
+    Title="Guides">
+
+    <Grid Padding="20" RowSpacing="10" RowDefinitions="Auto,Auto,Auto,Auto,*">
+        <controls:SectionHeader
+            Icon="▶️"
+            GameName="{Binding Game.Name, Source={x:Reference page}}"
+            Description="Save YouTube guides for missions, achievements, and more." />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Entry x:Name="TitleEntry" Placeholder="Guide title" MaxLength="60" />
+            <Entry Grid.Column="1" x:Name="TopicEntry"
+                   Placeholder="For (mission, achievement... optional)" MaxLength="60" />
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <Entry x:Name="UrlEntry" Placeholder="YouTube link" Keyboard="Url" />
+            <Button Grid.Column="1" Text="Add" Clicked="OnAddClicked" />
+        </Grid>
+
+        <Label Grid.Row="3" x:Name="ErrorLabel" TextColor="Red" FontSize="12" IsVisible="False" />
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Game.Guides, Source={x:Reference page}}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="No guides saved yet." TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="0,8">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Title}" FontSize="16" />
+                            <Label Text="{Binding TopicText}" FontSize="12" TextColor="Gray" />
+                            <Label Text="{Binding Url}" FontSize="10" TextColor="Gray"
+                                   LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="Open" Clicked="OnOpenClicked" />
+                        <Button Grid.Column="2" Text="Delete" Clicked="OnDeleteClicked" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="GameBacklog.Controls.SectionHeader"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this">
+
+    <VerticalStackLayout Spacing="8" Padding="0,20" HorizontalOptions="Center">
+        <Label Text="{Binding Icon, Source={x:Reference this}}"
+               FontSize="48" HorizontalOptions="Center" />
+        <Label Text="{Binding GameName, Source={x:Reference this}}"
+               FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="{Binding Description, Source={x:Reference this}}"
+               TextColor="Gray" HorizontalTextAlignment="Center" />
+    </VerticalStackLayout>
+</ContentView>

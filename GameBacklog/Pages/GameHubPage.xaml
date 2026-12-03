@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GameBacklog.Pages.GameHubPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="page"
+    Title="{Binding Game.Name, Source={x:Reference page}}">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Button Text="Progress"     Clicked="OnProgress" />
+        <Button Text="Guides"       Clicked="OnGuides" />
+        <Button Text="Collectables" Clicked="OnCollectables" />
+        <Button Text="Mods"         Clicked="OnMods" />
+    </VerticalStackLayout>
+</ContentPage>
