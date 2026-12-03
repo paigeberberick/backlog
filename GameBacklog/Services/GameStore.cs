@@ -4,8 +4,7 @@ using GameBacklog.Models;
 
 namespace GameBacklog.Services;
 
-// Shared by every page (singleton). Saves to a JSON file so data
-// survives closing and reopening the app.
+// Saves to a JSON file so data stays after closing and opening
 public class GameStore
 {
     private static string FilePath =>
@@ -33,7 +32,7 @@ public class GameStore
         Save();
     }
 
-    // Pages call this after they change a game's missions or collectables.
+    // pages call this after they change a game's missions or collectables
     public void Save()
     {
         try
@@ -63,9 +62,7 @@ public class GameStore
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"Load failed: {ex.Message}");
-        }
 
-        // First run (or unreadable file): start with a sample game.
-        Games.Add(new Game { Name = "Fallout 4" });
+        }
     }
 }

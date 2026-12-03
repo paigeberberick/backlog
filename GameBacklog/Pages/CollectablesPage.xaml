@@ -8,10 +8,11 @@
     Title="Collectables">
 
     <Grid Padding="20" RowSpacing="10" RowDefinitions="Auto,Auto,Auto,*">
+
         <controls:SectionHeader
             Icon="⭐"
             GameName="{Binding Game.Name, Source={x:Reference page}}"
-            Description="Add a collectable type and how many exist, then count what you find." />
+            Description="Add a collectable type and how many exist, then count what you find."/>
 
         <Grid Grid.Row="1" ColumnDefinitions="*,90,Auto" ColumnSpacing="8">
             <Entry x:Name="NameEntry" Placeholder="e.g. Trophies" MaxLength="40" />
