@@ -10,7 +10,7 @@ public class Collectable : INotifyPropertyChanged
     // unique ID so each collectable can be told apart, even if names match
     public Guid Id { get; set; } = Guid.NewGuid();
 
-    // what the collectable is called, starts empty string
+    // what the collectable is called, starts empty string 
     public string Name { get; set; } = "";
 
     //the actual stored value for Total
