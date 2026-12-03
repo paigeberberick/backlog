@@ -1,0 +1,3 @@
+REFLECTION
+
+Making this project was really fun. My main game I had it thought out for was any Bethesda games, with missions, mods, collectables (Specifically Fallout 4, as its my favorite game). The way this works also, you can make it work for most types of games. A sandbox survival like Terraria or Minecraft? Use progress to track which bosses you want to kill, builds you want to make or items you're grinding for. A live service team shooter? Use collectables for skins you want to save up for, or progress for any challenges or achievements. It's simple and works well for most games. 
